@@ -15,7 +15,7 @@
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
 #include <random>
-#include <stack.H>
+#include "stack.h"
 
 typedef long long ll; 
 typedef unsigned long long ull; 
@@ -25,42 +25,15 @@ using  namespace std;
 using namespace __gnu_pbds;
 
 
-    
-#define sz(x) int(x.size())
-#define all(v) v.begin(), v.end()
-#define mp make_pair
-#define pb push_back
-#define eb emplace_back
-    
-    
-const int MAX_N = 20;
-const int MAX_M = MAX_N * 30;       
-const int INF = 2e9 + 9; 
-const int WE = 1e3 + 7;
-const int LOG = 20;
-const int MOD2 = 998244353;
-const int P2 = 239;
-const ull M = ((ull)1 << 31);
-const int P1 = 101;
-const ll INF_LL = 1e18;
-// const int M = 1e9 + 9;
-const ld EPS = 1e-8;
-
-template <typename T> using ordered_set = tree<T, null_type,
-less<T>, rb_tree_tag, tree_order_statistics_node_update>;
-
-
-
-int nan_value = INF;
 
 Node::Node(int value) {
     this -> value = value;
     this -> nxt = nullptr;
 }
-void List::pushback(List* mass, int value) {
-    Node * curr = mass -> top;
+void List::pushback( int value) {
+    Node * curr = this -> top;
     if (curr == nullptr) {
-        mass -> top = new Node(value);
+        this -> top = new Node(value);
         return;
     }
     while (curr -> nxt != nullptr) {
@@ -68,21 +41,21 @@ void List::pushback(List* mass, int value) {
     }
     curr -> nxt = new Node(value);
 }
-bool List::IsEmpty(List * mass) {
-    return mass -> top == nullptr;
+bool List::IsEmpty() {
+    return this -> top == nullptr;
 }
-Node * List::get_back(List * mass) {
-    if (IsEmpty(mass)) {
+Node * List::get_back() {
+    if (IsEmpty()) {
         throw "Нема";
     }
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     while (curr -> nxt != nullptr) {
         curr = curr -> nxt;
     }
     return curr;
 }
-int List::get_len(List * mass) {
-    Node * curr = mass -> top;
+int List::get_len() {
+    Node * curr = this -> top;
     int len = 0;
     while (curr != nullptr) {
         curr = curr -> nxt;
@@ -90,10 +63,10 @@ int List::get_len(List * mass) {
     }
     return len;
 }
-bool List::change_element(List * mass, int ind, int value) {
-    if (ind < 1 || ind > get_len(mass)) 
+bool List::change_element(int ind, int value) {
+    if (ind < 1 || ind > get_len())
         throw "Нема";
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     int len = 1;
     while (len != ind) {
         curr = curr -> nxt;
@@ -102,29 +75,28 @@ bool List::change_element(List * mass, int ind, int value) {
     curr -> value = value;
     return true;
 }
-bool List::delete_element(List * mass, int ind) {
-    if (ind < 1 || ind > get_len(mass)) 
+bool List::delete_element() {
+    int ind = get_len();
+    if (ind < 1 || ind > get_len())
         throw "Нема";
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     int len = 1;
     while (len < ind - 1) {
         curr = curr -> nxt;
         len++;
     }
-    if (get_len(mass) == ind) {
+    if (ind == 1) {
+        top = nullptr;
+    } else {
         delete curr -> nxt;
         curr -> nxt = nullptr;
-    } else {
-        auto nxtnxt = curr -> nxt -> nxt;
-        delete curr -> nxt;
-        curr -> nxt = nxtnxt;
     }
     return true;
 }
-int List::get_value(List * mass, int ind) {
-    if (ind < 1 || ind > get_len(mass)) 
+int List::get_value(int ind) {
+    if (ind < 1 || ind > get_len())
         throw "Нема";
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     int len = 1;
     while (len < ind) {
         curr = curr -> nxt;
@@ -132,13 +104,21 @@ int List::get_value(List * mass, int ind) {
     }
     return curr -> value;
 }
-int List::get_first_include (List * mass, int value) {
-    if (IsEmpty(mass)) throw "Нема";
-    Node * curr = mass -> top;
+int List::get_first_include (int value) {
+    if (IsEmpty()) throw "Нема";
+    Node * curr = this -> top;
     int len = 1;
     while (curr != nullptr && curr -> value != value ) {
         curr = curr -> nxt;
     }
     if (curr == nullptr) throw "Нема";
     return len;
+}
+void List::print() {
+    Node * curr = this -> top;
+    while (curr != nullptr) {
+        cout << (curr ->value) << " ";
+        curr = curr->nxt;
+    }
+    cout << endl;
 }

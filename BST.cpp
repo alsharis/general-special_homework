@@ -1,80 +1,33 @@
 #include <iostream>
-#include <string>
-#include <algorithm>
-#include <vector>
-#include <string>
-#include <stack>
-#include <queue>
-#include <deque>
-#include <cmath>
-#include <set>
-#include <map>
-#include <unordered_map>
-#include <iomanip>
-#include <bitset>
-#include <ext/pb_ds/assoc_container.hpp>
-#include <ext/pb_ds/tree_policy.hpp>
 #include <random>
-#include <unordered_set>
+#include "BST.h"
  
 typedef long long ll; 
 typedef unsigned long long ull; 
 typedef long double ld; 
      
 using  namespace std;
-using namespace __gnu_pbds;
- 
- 
-     
-#define sz(x) int(x.size())
-#define all(v) v.begin(), v.end()
-#define mp make_pair
-#define pb push_back
-#define eb emplace_back
-     
-     
-const int MAX_N = 3e5 + 7;
-const int MAX_M = MAX_N * 30;       
-const int INF = 1e9 + 9; 
-const int WE = 1e3 + 7;
-const int LOG = 20;
-const int MOD =  998244353;
-const int P = 73;
-const ull M = ((ull)1 << 31);
-const int P1 = 101;
-const ll INF_LL = 1e18 + 10; 
-// const int M = 1e9 + 9
-const int MOVE = 1e4;
-const ld EPS = 1e-8;
-const int limit = (MAX_N + 63) / 64;
- 
-template <typename T> using ordered_multiset = tree<T, null_type,
-less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+
  
 // Тут написано декартово дерево по явному ключу
 
 mt19937 r(239239239);
-struct node {
-    node * lef = nullptr, * rig = nullptr;
-    int sz = 0;
-    int x, y = r();
-    node (int val) {
-        x = val;
-        sz = 1;
-    }
-};
-struct BST {
-    node * root = nullptr;
-};
-int get_size(node * root) {
+
+node::node(int val) {
+    this -> x = val;
+    this -> y = r();
+    this -> sz = 1;
+}
+int BST::get_size(node * root) {
     if (root == nullptr) return 0;
     return root -> sz;
 }
-void update(node * root) {
+void BST::update(node * root) {
     if (root == nullptr) return;
     root -> sz = get_size(root -> lef) + get_size(root -> rig) + 1;
 }
-node * merge(node * root1, node * root2) {
+node * BST::merge(node * root1, node * root2) {
     if (root1 == nullptr) return root2;
     if (root2 == nullptr) return root1;
     if (root1 -> y < root2 -> y) {
@@ -89,7 +42,7 @@ node * merge(node * root1, node * root2) {
         return root1;
     }
 }
-pair <node *, node *> split(node * root1, int val) {
+pair <node *, node *> BST::split(node * root1, int val) {
     if (root1 == nullptr) return {nullptr, nullptr};
     if (root1 -> x >= val) {
         auto [root2, root3] = split(root1 -> lef, val);
@@ -103,44 +56,35 @@ pair <node *, node *> split(node * root1, int val) {
         return {root1, root3};
     }
 }
-void insert(BST * tr, int val) {
+void BST::insert(int val) {
     node * el = new node (val);
-    auto [root1, root2] = split(tr->root, val);
-    tr->root = merge(merge(root1, el), root2);
+    auto [root1, root2] = split(root_main, val);
+    root_main = merge(merge(root1, el), root2);
 }
-vector <int> treeel;
-void print(node * root) {
+void BST::print(node * root) {
     if (root == nullptr) return;
     print(root -> lef);
-    // cout << root -> x << " ";
-    treeel.pb(root -> x);
+    cout << root -> x << " ! \n";
     print(root -> rig);
 }
-void erase(BST * tr, int val) {
-    auto [root1, root23] = split(tr->root, val);
+void BST::erase( int val) {
+    auto [root1, root23] = split(root_main, val);
     auto [root2, root3] = split(root23, val + 1);
     if (root2 != nullptr) {
         delete root2;
     }
-    tr->root = merge(root1, root3);
+    root_main = merge(root1, root3);
 }
-bool contains(BST * tr, int val) {
-    auto [root1, root23] = split(tr->root, val);
+bool BST::contains(int val) {
+    auto [root1, root23] = split(root_main, val);
     auto [root2, root3] = split(root23, val + 1);
-    tr->root = merge(merge(root1, root2), root3);
+    root_main = merge(merge(root1, root2), root3);
     if (root2 != nullptr) return true;
     return false;
 }
-bool empty(BST * tr) {
-    return tr->root == nullptr;
+bool BST::empty() {
+    return this -> root_main == nullptr;
 }
 
-void print_tree(BST * tr) {
-    print((*tr).root);
-    // cout << endl;
-}
-int sized(BST * tr) {
-    return get_size((*tr).root);
-}
 
 

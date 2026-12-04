@@ -15,7 +15,7 @@
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
 #include <random>
-#include <stack.H>
+#include "stack.h"
 
 typedef long long ll; 
 typedef unsigned long long ull; 
@@ -57,10 +57,10 @@ Node::Node(int value) {
     this -> value = value;
     this -> nxt = nullptr;
 }
-void List::pushback(List* mass, int value) {
-    Node * curr = mass -> top;
+void List::pushback( int value) {
+    Node * curr = this -> top;
     if (curr == nullptr) {
-        mass -> top = new Node(value);
+        this -> top = new Node(value);
         return;
     }
     while (curr -> nxt != nullptr) {
@@ -68,21 +68,21 @@ void List::pushback(List* mass, int value) {
     }
     curr -> nxt = new Node(value);
 }
-bool List::IsEmpty(List * mass) {
-    return mass -> top == nullptr;
+bool List::IsEmpty() {
+    return this -> top == nullptr;
 }
-Node * List::get_back(List * mass) {
-    if (IsEmpty(mass)) {
+Node * List::get_back() {
+    if (IsEmpty()) {
         throw "Нема";
     }
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     while (curr -> nxt != nullptr) {
         curr = curr -> nxt;
     }
     return curr;
 }
-int List::get_len(List * mass) {
-    Node * curr = mass -> top;
+int List::get_len() {
+    Node * curr = this -> top;
     int len = 0;
     while (curr != nullptr) {
         curr = curr -> nxt;
@@ -90,10 +90,10 @@ int List::get_len(List * mass) {
     }
     return len;
 }
-bool List::change_element(List * mass, int ind, int value) {
-    if (ind < 1 || ind > get_len(mass)) 
+bool List::change_element(int ind, int value) {
+    if (ind < 1 || ind > get_len()) 
         throw "Нема";
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     int len = 1;
     while (len != ind) {
         curr = curr -> nxt;
@@ -102,16 +102,16 @@ bool List::change_element(List * mass, int ind, int value) {
     curr -> value = value;
     return true;
 }
-bool List::delete_element(List * mass, int ind) {
-    if (ind < 1 || ind > get_len(mass)) 
+bool List::delete_element(int ind) {
+    if (ind < 1 || ind > get_len()) 
         throw "Нема";
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     int len = 1;
     while (len < ind - 1) {
         curr = curr -> nxt;
         len++;
     }
-    if (get_len(mass) == ind) {
+    if (get_len() == ind) {
         delete curr -> nxt;
         curr -> nxt = nullptr;
     } else {
@@ -121,10 +121,10 @@ bool List::delete_element(List * mass, int ind) {
     }
     return true;
 }
-int List::get_value(List * mass, int ind) {
-    if (ind < 1 || ind > get_len(mass)) 
+int List::get_value(int ind) {
+    if (ind < 1 || ind > get_len()) 
         throw "Нема";
-    Node * curr = mass -> top;
+    Node * curr = this -> top;
     int len = 1;
     while (len < ind) {
         curr = curr -> nxt;
@@ -132,9 +132,9 @@ int List::get_value(List * mass, int ind) {
     }
     return curr -> value;
 }
-int List::get_first_include (List * mass, int value) {
-    if (IsEmpty(mass)) throw "Нема";
-    Node * curr = mass -> top;
+int List::get_first_include (int value) {
+    if (IsEmpty()) throw "Нема";
+    Node * curr = this -> top;
     int len = 1;
     while (curr != nullptr && curr -> value != value ) {
         curr = curr -> nxt;
@@ -142,3 +142,11 @@ int List::get_first_include (List * mass, int value) {
     if (curr == nullptr) throw "Нема";
     return len;
 }
+void List::print() {
+    Node * curr = this -> top;
+    while (curr != nullptr) {
+        cout << (curr ->value) << " ";
+        curr = curr->nxt;
+    }
+    cout << endl;
+} 

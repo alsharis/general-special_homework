@@ -30,11 +30,11 @@ class mapa {
 private:
     double max_load_factor = 1.0;
     void rehash();
-
-public:
     int sz = 0;
     int bucket_cnt = 0;
     vector <el_of_bucket<K, V>> buckets;
+
+public:
     vector<node <K, V>> get_all_map();
     V get(K key);
     void insert(K key, V val);
@@ -43,6 +43,7 @@ public:
     bool contains(K key);
     void erase(K key);
     void change(K key, V new_val);
+    int get_size();
 
 };
 #include "mapa.tpp"

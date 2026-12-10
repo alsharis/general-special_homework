@@ -78,6 +78,7 @@ void mapa <K, V>::build () {
 
 template<typename K, typename V>
 V mapa<K, V>::get(K key) {
+    if (!contains(key) ) throw "invalid";
     auto h = hash_of(key);
     // auto h = key;
     int ind = h % this-> bucket_cnt;
@@ -148,7 +149,7 @@ bool mapa<K, V>::contains(K key) {
 
 template<typename K, typename V>
 void mapa<K, V>::erase(K key) {
-    // if (!contains(key)) throw "invalid";
+    if (!contains(key)) throw "invalid";
     auto h = hash_of(key);
     // auto h = key;
     int ind = h % this-> bucket_cnt;
@@ -179,6 +180,7 @@ void mapa<K, V>::erase(K key) {
 
 template<typename K, typename V>
 void mapa<K, V>::change(K key, V val) {
+    if (!contains(key)) throw "invalid";
     erase(key);
     insert(key, val);
 }
@@ -198,4 +200,8 @@ vector<node <K, V>> mapa <K, V>::get_all_map() {
         }
     }
     return ans;
+}
+template<typename K, typename V>
+int mapa <K, V>::get_size() {
+    return sz;
 }

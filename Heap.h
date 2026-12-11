@@ -3,19 +3,18 @@
 
 using namespace std;
 
-struct Node {
-    int value;
-    Node (int svalue);
-};
+template <typename V>
 struct Heap {
-    vector<Node> heap;
+    Heap() {}
+    vector<V> heap;
     int last;
-    Heap(int n);
+    void build(int n);
     void sift_up(int pos) ;
     void sift_down(int pos);
-    void add(int x) ;
+    void add(V x) ;
     void del();
     void print(int pos);
     int get_size();
+    void destruct();
 };
-
+#include "Heap.tpp"

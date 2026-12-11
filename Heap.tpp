@@ -1,4 +1,4 @@
-
+#pragma once
 #include "Heap.h"
 #include <bits/stdc++.h>
 
@@ -7,27 +7,26 @@ using namespace std;
 typedef long double ld;
 typedef long long ll;
 
-Node::Node(int svalue) {
-    this -> value = svalue;
-}
 
-Heap::Heap(int n) {
-    this -> heap.resize(4 * n + 1, {0});
+template <typename V>
+void Heap<V>::build(int n) {
+    this -> heap.resize(4 * n + 1);
     last = 0;
 }
-
-void Heap::sift_up(int pos) {
+template <typename V>
+void Heap<V>::sift_up(int pos) {
     if (pos != 0) {
-        if (heap[pos].value > heap[(pos - 1) / 2].value ) {
+        if (heap[pos] > heap[(pos - 1) / 2] ) {
             swap(heap[pos], heap[(pos - 1) / 2]);
             sift_up((pos - 1) / 2);
         }
     }
 }
-void Heap::sift_down(int pos) {
+template <typename V>
+void Heap<V>::sift_down(int pos) {
     if (pos * 2 + 1 < last && pos * 2 + 2 < last) {
-        if (heap[pos].value < max (heap[pos * 2 + 1].value, heap[pos * 2 + 2].value)) {
-            if (heap[pos * 2 + 1].value < heap[pos * 2 + 2].value) {
+        if (heap[pos] < max (heap[pos * 2 + 1], heap[pos * 2 + 2])) {
+            if (heap[pos * 2 + 1] < heap[pos * 2 + 2]) {
                 swap(heap[pos], heap[pos * 2 + 2]);
                 sift_down(pos * 2 + 2);
             } else {
@@ -36,31 +35,39 @@ void Heap::sift_down(int pos) {
             }
         }
     } else if (pos * 2 + 1 < last) {
-        if (heap[pos].value < heap[pos * 2 + 1].value) {
+        if (heap[pos] < heap[pos * 2 + 1]) {
             swap(heap[pos], heap[pos * 2 + 1]);
             sift_down(pos * 2 + 1);
         }
     }
 }
-void Heap::add(int x) {
+template <typename V>
+void Heap<V>::add(V x) {
     heap[last++] = x;
     sift_up(last - 1);
 }
-void Heap::del() {
+template <typename V>
+void Heap<V>::del() {
     swap(heap[0], heap[--last]);
     sift_down(0);
 }
-
-void Heap::print(int pos) {
+template <typename V>
+void Heap<V>::print(int pos) {
     if (pos * 2 + 1 < last) {
         print(pos * 2 + 1);
     }
     if (pos * 2 + 2 < last) {
         print(pos * 2 + 2);
     }
+    cout << heap[pos] << '\n';
 }
-
-int Heap::get_size() {
+template <typename V>
+int Heap<V>::get_size() {
     return last;
+}
+template <typename V>
+void Heap<V>::destruct() {
+    heap.clear();
+    last = 0;
 }
 

@@ -118,7 +118,7 @@ void mapa<K, V>::insert(K key, V val) {
     // cout << "VVV" << endl;
     sz++;
     // cout << sz << endl;
-    // if (sz * max_load_factor >= bucket_cnt) rehash();
+    if (sz * max_load_factor >= bucket_cnt) rehash();
 }
 template<typename K, typename V>
 void mapa<K, V>::destruct() {

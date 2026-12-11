@@ -43,6 +43,7 @@ void Priority_q<V>::blend_in(int pos, Priority_q<V> r) {
     if (pos * 2 + 2 < r.s.last) {
         blend_in(pos * 2 + 2, r);
     }
+    if (pos < r.s.last)
     insert(r.s.heap[pos].first, r.s.heap[pos].second);
 }
 

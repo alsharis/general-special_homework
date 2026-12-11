@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <list>
+#include "BST.h"
 
 
 using namespace std;
@@ -10,11 +11,11 @@ template <typename K, typename V>
 struct node {
     K true_key;
     V val;
-    bool operator != (node c);
+    bool operator != (node<K,V>& c);
     node () {}
     node (K c);
     node (K c, V v);
-    bool operator < (node c);
+    bool operator < (node<K,V> &c);
 };
 template <typename K, typename V>
 struct el_of_bucket {

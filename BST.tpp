@@ -80,8 +80,6 @@ template <typename V>
 void BST<V>::print(Node<V> * root) {
     if (root == nullptr) return;
     print(root -> lef);
-    // cout << "AH " << endl;
-    // cout << (root -> x).val << " ! endl" << endl;
     print(root -> rig);
 }
 template <typename V>
@@ -93,16 +91,10 @@ void BST<V>::destruct(Node<V> * root) {
 }
 template <typename V>
 void BST<V>::erase( V val) {
-    // cout << "@#@ " << endl;
-    // cout << val.val << " " << endl;
     auto [root1, root23] = split(root_main, {val, 0});
-    // print(root23);
-    // cout << root1 -> x << endl;
     auto [root2, root3] = split(root23, {val, 1});
     root_main = merge(root1, root3);
     if (root2 != nullptr) {
-        // cout << "@#" << endl;
-        // print(root2);
         delete root2;
     }
 }
@@ -121,9 +113,7 @@ vector<V> BST<V>::get_full_stack () {
 }
 template <typename V>
 Node <V> * BST<V>::contains(V val) {
-    // cout << "CINTA " << endl;
     auto [root1, root23] = split(root_main, {val, 0});
-    // cout << "GTERA " << endl;
     auto [root2, root3] = split(root23, {val, 1});
     // print(root1);
     // print(root2);

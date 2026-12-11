@@ -22,13 +22,13 @@ node <K, V>::node (K c) {
 
 template<typename K, typename V>
 
-bool node<K, V>:: operator != (node c) {
+bool node<K, V>:: operator != (node<K,V>& c) {
     return  true_key != c.true_key;
 }
 
 template<typename K, typename V>
 
-bool node<K, V>:: operator < (node c) {
+bool node<K, V>:: operator < (node<K,V>& c) {
     return  true_key < c.true_key;
 }
 
@@ -65,7 +65,7 @@ void mapa <K, V>::rehash () {
     for (auto p : old_buckets) {
         insert(p.true_key, p.val);
     }
-    cout << sz << endl;
+    // cout << sz << endl;
 }
 
 template<typename K, typename V>
@@ -98,11 +98,8 @@ template<typename K, typename V>
 void mapa<K, V>::insert(K key, V val) {
     if (contains(key)) return;
     auto h = hash_of(key);
-    // auto h = key;
     int ind = h % (this -> bucket_cnt);
-    // cout << ind << " " << endl;
     if (buckets[ind].is_list) {
-    //     cout << key << " " << val << endl;
         auto el =  node<K, V> (key, val);
         buckets[ind].l.insert(buckets[ind].l.end(), el);
         if (int(buckets[ind].l.size()) >= 8) {
@@ -115,21 +112,20 @@ void mapa<K, V>::insert(K key, V val) {
     } else {
         buckets[ind].b.insert({key, val});
     }
-    // cout << "VVV" << endl;
     sz++;
-    // cout << sz << endl;
     if (sz * max_load_factor >= bucket_cnt) rehash();
 }
 template<typename K, typename V>
 void mapa<K, V>::destruct() {
     for (auto p : buckets) {
-        destruct(p);
+        p.destruct();
     }
     buckets.clear();
 }
 
 template<typename K, typename V>
 bool mapa<K, V>::contains(K key) {
+    if (sz == 0) return false;
     auto h = hash_of(key);
     // auto h = key;
     int ind = h % this -> bucket_cnt;
@@ -165,7 +161,7 @@ void mapa<K, V>::erase(K key) {
         }
     } else {
         buckets[ind].b.erase({key});
-        if (sz <= 6) {
+        if (buckets[ind].b.root_main -> sz <= 6) {
             auto vv = buckets[ind].b.get_full_stack();
             buckets[ind].b.destruct(buckets[ind].b.root_main);
             buckets[ind].l.clear();

@@ -1,90 +1,140 @@
-#include <iostream>
-#include <string>
-#include <algorithm>
-#include <vector>
-#include <string>
-#include <stack>
-#include <queue>
-#include <deque>
-#include <cmath>
-#include <set>
-#include <map>
-#include <unordered_map>
-#include <iomanip>
-#include <bitset>
-#include <ext/pb_ds/assoc_container.hpp>
-#include <ext/pb_ds/tree_policy.hpp>
-#include <random>
-#include <unordered_set>
-#include "BST.h"
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#include "doctest.h"
 #include "mapa.h"
+#include "BST.h"
 
-typedef long long ll;
-typedef unsigned long long ull;
-typedef long double ld;
-
-using  namespace std;
-using namespace __gnu_pbds;
-
-
-
-#define sz(x) int(x.size())
-#define all(v) v.begin(), v.end()
-#define mp make_pair
-#define pb push_back
-#define eb emplace_back
-
-
-const int MAX_N = 5e2 + 7;
-const int MAX_M = MAX_N * 30;
-const int INF = 1e9 + 9;
-const int WE = 1e3 + 7;
-const int LOG = 20;
-const int MOD =  998244353;
-const int P = 73;
-const ull M = ((ull)1 << 31);
-const int P1 = 101;
-const ll INF_LL = 1e18 + 10;
-// const int M = 1e9 + 9
-const int MOVE = 1e4;
-const ld EPS = 1e-8;
-const int limit = (MAX_N + 63) / 64;
-
-template <typename T> using ordered_multiset = tree<T, null_type,
-less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <sstream>
 
 
 
-int main() {
-    // freopen("contest.in","r",stdin);
-    // freopen("contest.out","w",stdout);
-    ios::sync_with_stdio(0);
-    cin.tie(0);
-    cout.tie(0);
-    mapa <string, int> s;
-    s.build();
-
-    int n;
-    cin >> n;
-    string t;
-    for (int i = 0; i < n; i++) {
-        cin >> t;
-
-        if (!s.contains(t)) {
-            s.insert(t, 1);
-        } else {
-            s.change(t, s.get(t) + 1);
-        }
-        // cout << "@#@" << endl;
-    }
-    auto ans = s.get_all_map();
-    for (auto el : ans) {
-        cout << el.true_key << " " << el.val << endl;
-    }
-
-
-    return 0;
+TEST_CASE("mapa: get ") {
+    mapa<int, int> m;
+    m.build();
+    m.insert(1, 10);
+    m.insert(2, 20);
+    CHECK(m.get(1) == 10);
+    CHECK(m.get(2) == 20);
 }
 
-// 4 3 1
-// 1 1 2 1
+TEST_CASE("mapa: get отсутствующего") {
+    mapa<int, int> m;
+    m.build();
+    m.insert(1, 10);
+    CHECK_THROWS_AS(m.get(2), const char*);
+}
+
+
+TEST_CASE("mapa: insert") {
+    mapa<int, int> m;
+    m.build();
+    for (int i = 0; i < 10; i++) m.insert(i, i * 10);
+    CHECK(m.get_size() == 10);
+    for (int i = 0; i < 10; i++) {
+        CHECK(m.contains(i));
+        CHECK(m.get(i) == i * 10);
+    }
+}
+
+
+TEST_CASE("mapa: insert строк") {
+    mapa<std::string, int> m;
+    m.build();
+    m.insert("apple", 1);
+    m.insert("banana", 2);
+    m.insert("cherry", 3);
+    CHECK(m.get_size() == 3);
+    CHECK(m.get("banana") == 2);
+    CHECK(m.contains("apple"));
+    CHECK_FALSE(m.contains("durian"));
+}
+
+
+TEST_CASE("mapa: erase существующего") {
+    mapa<int, int> m;
+    m.build();
+    m.insert(1, 10);
+    m.insert(2, 20);
+    m.erase(1);
+    CHECK(m.get_size() == 1);
+    CHECK_FALSE(m.contains(1));
+    CHECK(m.contains(2));
+}
+
+TEST_CASE("mapa: erase отсутствующего") {
+    mapa<int, int> m;
+    m.build();
+    m.insert(1, 10);
+    CHECK_THROWS_AS(m.erase(99), const char*);
+}
+
+
+
+TEST_CASE("mapa: change") {
+    mapa<int, int> m;
+    m.build();
+    m.insert(1, 10);
+    m.change(1, 999);
+    CHECK(m.get_size() == 1);
+    CHECK(m.get(1) == 999);
+}
+
+
+TEST_CASE("mapa: get_size корректно меняется") {
+    mapa<int, int> m;
+    m.build();
+    CHECK(m.get_size() == 0);
+    m.insert(1, 10); CHECK(m.get_size() == 1);
+    m.insert(2, 20); CHECK(m.get_size() == 2);
+    m.erase(1);     CHECK(m.get_size() == 1);
+    m.erase(2);     CHECK(m.get_size() == 0);
+}
+
+
+TEST_CASE("mapa: бакет конвертируется в BST ") {
+    mapa<int, int> m;
+    m.build();
+    for (int i = 0; i < 10; i++) m.insert(i, i * 10);
+    for (int i = 0; i < 10; i++) {
+        CHECK(m.contains(i));
+        CHECK(m.get(i) == i * 10);
+    }
+    CHECK(m.get_size() == 10);
+}
+
+TEST_CASE("mapa: BST Корректен  йоу ") {
+    mapa<int, int> m;
+    m.build();
+    std::vector<int> keys;
+    for (int i = 0; i < 20; i++) keys.push_back(i * 8);
+    for (int i = 0; i < 20; i++) m.insert(keys[i], i);
+    CHECK(m.get_size() == 20);
+    for (int i = 0; i < 20; i++) {
+        CHECK(m.contains(keys[i]));
+        CHECK(m.get(keys[i]) == i);
+    }
+}
+
+
+
+TEST_CASE("mapa: рехеш сохраняет все элементы") {
+    mapa<int, int> m;
+    m.build();
+    for (int i = 0; i < 100; i++) m.insert(i, -i);
+    CHECK(m.get_size() == 100);
+    for (int i = 0; i < 100; i++) CHECK(m.get(i) == -i);
+}
+
+
+
+TEST_CASE("mapa: erase всех после рехеша") {
+    mapa<int, int> m;
+    m.build();
+    for (int i = 0; i < 50; i++) m.insert(i, i);
+    for (int i = 0; i < 50; i++) m.erase(i);
+    CHECK(m.get_size() == 0);
+}
+
+

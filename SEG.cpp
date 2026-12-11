@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-#include <Дерево отрезков.H>
+#include <SEG.h>
 using namespace std;
  
 typedef long double ld;
@@ -23,8 +23,9 @@ node::node(int x, int y) {
     this -> mx = x;
     this -> ind = y;
 }
-SegTree::SegTree(vector <int> b) {
-    this -> a = b;
+node :: node () {
+    this -> mx = -INF;
+    this -> ind = -1;
 }
 void SegTree::build(int pos, int lx, int rx) {
     
@@ -41,6 +42,9 @@ void SegTree::build(int pos, int lx, int rx) {
             t[pos] = t[pos * 2 + 1];
         }
     }
+}
+SegTree::SegTree(vector <int> b) {
+    this -> a = b;
 }
 void SegTree::set_up(int i, int pos, int lx, int rx, int val) {
     if (rx - lx == 1) {
@@ -60,7 +64,7 @@ void SegTree::set_up(int i, int pos, int lx, int rx, int val) {
     }
 }
 node SegTree::get(int l, int r, int pos, int lx, int rx) {
-    if (r <= lx || rx <= l) return {-1, -1};
+    if (r <= lx || rx <= l) return {-INF, -1};
     if (l <= lx && rx <= r) {
         return t[pos];
     }

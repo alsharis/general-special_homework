@@ -1,36 +1,24 @@
 #include <iostream>
-#include <string>
-#include <algorithm>
-#include <vector>
-#include <string>
-#include <stack>
-#include <queue>
-#include <deque>
-#include <cmath>
-#include <set>
-#include <map>
-#include <unordered_map>
 #include <iomanip>
-#include <bitset>
-#include <ext/pb_ds/assoc_container.hpp>
-#include <ext/pb_ds/tree_policy.hpp>
-#include <random>
-#include <LIST.H>
+#include "LIST.h"
 
 using namespace std;
+
 node::node(int cc) {
     this -> val = cc;
     this -> next = nullptr;
 }
 bool Circul::contains(int val)  {
-            node * el = head;
+    if (head == nullptr) return false;
+    node * el = head;
     do {
         if ((*el).val == val) return true;
         el = (*el).next;
-    } while ((*el).next != head);
+    } while (el != head);
     return false;
 }
 void Circul::print() {
+    if (head == nullptr) throw "invalid";
     node * el = head;
     do {
         cout << (*el).val << " ";
@@ -47,7 +35,7 @@ int Circul::size() {
 node * Circul::push_back(int val) {
     sz++;
     if (head == nullptr) {
-        head = new node {val, nullptr};
+        head = new node (val);
         (*head).next = head;
         return head;
     }
@@ -55,7 +43,8 @@ node * Circul::push_back(int val) {
     while ((*el).next != head) {
         el = (*el).next;
     }
-    node * new_el = new node {val, head};
+    node * new_el = new node (val);
+    new_el->next = head;
     (*el).next = new_el;
     return new_el;
 }
@@ -94,4 +83,16 @@ void Circul::pop_front() {
     (*el).next = (*head).next;
     delete head;
     head =  (*el).next;
+}
+
+vector<int> Circul::to_vector() {
+    vector<int> out;
+    if (head == nullptr) return out;
+    node* el = head;
+    do {
+        out.push_back(el->val);
+        el = el->next;
+    } while (el != head);
+    return out;
+
 }

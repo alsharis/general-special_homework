@@ -26,7 +26,7 @@ TEST_CASE("Circul: push_front") {
     c.push_front(0);
     CHECK(c.size() == 3);
     CHECK(c.head->val == 0);
-    CHECK(c.to_vector() == std::vector<int>{0, 1, 2});
+    CHECK(c.to_vector() == vector<int>{0, 1, 2});
 }
 
 
@@ -74,7 +74,7 @@ TEST_CASE("Circul: pop_back") {
     c.push_back(3);
     c.pop_back();
     CHECK(c.size() == 2);
-    CHECK(c.to_vector()== std::vector<int>{1, 2});
+    CHECK(c.to_vector()== vector<int>{1, 2});
 }
 
 TEST_CASE("Circul: pop_back_2") {
@@ -103,7 +103,7 @@ TEST_CASE("Circul: pop_front") {
     c.pop_front();
     CHECK(c.size() == 2);
     CHECK(c.head->val == 2);
-    CHECK(c.to_vector() == std::vector<int>{2, 3});
+    CHECK(c.to_vector() == vector<int>{2, 3});
 }
 
 
@@ -121,9 +121,9 @@ TEST_CASE("Circul: push_front + pop_back") {
     c.push_front(3);
     CHECK(c.head->val == 3);
     c.pop_back();
-    CHECK(c.to_vector() == std::vector<int>{3, 2});
+    CHECK(c.to_vector() == vector<int>{3, 2});
     c.pop_back();
-    CHECK(c.to_vector() == std::vector<int>{3});
+    CHECK(c.to_vector() == vector<int>{3});
 }
 
 
@@ -138,5 +138,5 @@ TEST_CASE("Circul: сгон в 0") {
     c.push_back(10);
     c.push_front(5);
     CHECK(c.size() == 2);
-    CHECK(c.to_vector()== std::vector<int>{5, 10});
+    CHECK(c.to_vector()== vector<int>{5, 10});
 }

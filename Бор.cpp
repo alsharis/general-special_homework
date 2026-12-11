@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-#include <Бор.H>
+#include "Бор.h"
 using namespace std;
  
 typedef long double ld;
@@ -23,8 +23,15 @@ const int INF = 1e9 + 9;
 node::node () {
     for (int i = 0; i < 26; i++) {
         this->alp[i] = nullptr;
-    }           
+    }
+    is_terminal = false;
 }
+
+Trie::Trie() {
+    root = new node ();
+    // root ->is_terminal = false;
+}
+
 void Trie::add_str(string s) {
     node * pos = root;
     for (char c : s) {
@@ -35,57 +42,25 @@ void Trie::add_str(string s) {
     }
     pos -> is_terminal = true;
 }
-void Trie::dfs(int v) {
-    used[v] = true;
-    for (int u = 0; u < 26; u++) {
-        if (!used[u] && g[v][u]) {
-            dfs(u);
-        }
-    }
-    topsort.pb(v);
-}
-void Trie::calc(string s) {
-    for (int i = 0; i < 26; i++) {
-        used[i] = false;
-        for (int j = 0; j < 26; j++) {
-            g[i][j] = false;
-        }
-    }
-    topsort.clear();
+
+bool Trie::find(string s) {
+    if (root == nullptr) return false;
     node * pos = root;
     for (char c : s) {
-        for (int i = 0; i < 26; i++) {
-            if (i != c - 'a' && pos -> alp[i] != nullptr) {
-                g[i][c - 'a'] = true;
-            }
-        }
-        if (pos -> is_terminal) {
-            cout << "nemoguce" << endl;
-            return;
+        if (pos->alp[c - 'a'] == nullptr) {
+            return false;
         }
         pos = pos -> alp[c - 'a'];
-
     }
-    for (int i = 0; i< 26; i++) {
-        if (!used[i]) {
-            dfs(i);
+    return pos ->is_terminal == true;
+}
+void Trie::destruct(node * pos) {
+    if (pos == nullptr) return;
+    for (int i = 0; i < 26; i++) {
+        if (pos -> alp[i] != nullptr) {
+            destruct(pos -> alp[i]);
         }
     }
-    vector <int> ind(26);
-    for (int i = 0; i < 26; i++) {
-        ind[topsort[i]] = i;
-    }
-    for (int i = 0; i < 26; i++) {
-        for (int j = 0; j < 26; j++) {
-            if (g[topsort[i]][j] &&  ind[j] > i) {
-                cout << "nemoguce" << endl;
-                return;
-            }
-        }
-    }
-    for (int i = 0; i < 26; i++) {
-        cout << char('a' + topsort[i]);
-    }
-    cout << endl;
+    delete pos;
 }
 

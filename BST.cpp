@@ -27,11 +27,17 @@ void BST::update(node * root) {
     if (root == nullptr) return;
     root -> sz = get_size(root -> lef) + get_size(root -> rig) + 1;
 }
+void BST::destruct (node * pos) {
+    if (pos == nullptr) return;
+    if (pos -> lef != nullptr) destruct(pos -> lef);
+    if (pos -> rig != nullptr) destruct(pos -> rig);
+    delete pos;
+}
 node * BST::merge(node * root1, node * root2) {
     if (root1 == nullptr) return root2;
     if (root2 == nullptr) return root1;
     if (root1 -> y < root2 -> y) {
-        auto root3 = merge(root2 -> lef, root1);
+        auto root3 = merge(root1, root2 -> lef);
         root2 -> lef = root3;
         update(root2);
         return root2;
@@ -71,7 +77,7 @@ void BST::erase( int val) {
     auto [root1, root23] = split(root_main, val);
     auto [root2, root3] = split(root23, val + 1);
     if (root2 != nullptr) {
-        delete root2;
+        destruct(root2);
     }
     root_main = merge(root1, root3);
 }
@@ -85,6 +91,19 @@ bool BST::contains(int val) {
 bool BST::empty() {
     return this -> root_main == nullptr;
 }
+void BST::stack_in(node* root, vector<int>& out) {
+    if (!root) return;
+    stack_in(root->lef, out);
+    out.push_back(root->x);
+    stack_in(root->rig, out);
+}
+
+vector<int> BST::get_full_stack(node* root) {
+    std::vector<int> v;
+    stack_in(root, v);
+    return v;
+}
+
 
 
 

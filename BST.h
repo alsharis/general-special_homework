@@ -19,5 +19,9 @@ struct BST {
     void erase(int val);
     bool contains(int val);
     bool empty();
+    void destruct(node * pos);
+    void stack_in(node* root, vector<int>& out) ;
+    vector<int> get_full_stack(node* root) ;
+
 
 };
